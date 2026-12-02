@@ -1,0 +1,4 @@
+Space Grotesk (Florian Karsten) and Noto Sans Arabic (Google / Noto Project)
+are licensed under the SIL Open Font License 1.1 - https://openfontlicense.org
+Files are the Google Fonts woff2 subsets (Space Grotesk latin, variable wght 300-700;
+Noto Sans Arabic arabic, variable wght) - bundled locally so the mock needs no CDN.
