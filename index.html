@@ -597,7 +597,7 @@ function tierCard(){
    :`<div class="prog"><div class="prog-top"><b>${t('Top tier reached')}</b><span>${t('{0} points',num(T.pts))}</span></div><div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="${t('Top tier reached')}"><i style="width:100%;background:${T.bar}"></i></div><p style="margin-top:8px;color:var(--ink-2)">${t('Highest tier. Keep visits and checks on track to stay here.')}</p></div>`;
   const ladder=ORDER.map((n,i)=>{const L=TIERS[n];const st=i<idx?'Reached':i===idx?'Current':'Locked';
     return `<li class="${i<idx?'done':''}" ${i===idx?'aria-current="step"':''}>${timg(n,56)}<b>${t(n)}</b><span class="s">${t(st)}</span></li>`}).join('');
-  return `<section class="card" aria-labelledby="lt-h"><div class="h"><span class="tile sm t-wine">${ic('medal')}</span><h2 id="lt-h">${t('Loyalty and tier')}</h2><span class="pillnote">${ic('sparkles','s20')}${t('Illustrative data')}</span></div>
+  return `<section class="card" aria-labelledby="lt-h"><div class="h"><span class="tile sm t-wine">${ic('medal')}</span><h2 id="lt-h">${t('Loyalty and tier')}</h2></div>
   <div class="tierhead">${timg(TN,80)}<div><h3>${t('{0} tier',t(TN))}</h3><p>${t('{0} points',num(T.pts))}</p></div></div>
   ${prog}<ol class="ladder" aria-label="${t('Tier')}">${ladder}</ol></section>`;
 }
@@ -728,7 +728,7 @@ const tabsEl=()=>document.getElementById('tablist');
 const vpanel=()=>document.getElementById('tp-visits');
 
 /* ---- list ---- */
-function listHead(){return `<div class="h"><span class="tile sm t-wine">${ic('clipboard-check')}</span><h2 id="vh" tabindex="-1">${t('Visits for this shop')}</h2><span class="pillnote">${ic('sparkles','s20')}${t('Illustrative data')}</span></div>`}
+function listHead(){return `<div class="h"><span class="tile sm t-wine">${ic('clipboard-check')}</span><h2 id="vh" tabindex="-1">${t('Visits for this shop')}</h2></div>`}
 function summaryHtml(E){
   const rate=Math.round(E.filter(v=>v.tone==='ok').length/E.length*100),total=E.reduce((n,v)=>n+v.ph,0);
   const C=(i,k,v)=>`<li><span class="tile t-gold">${ic(i)}</span><div><span class="v">${v}</span><span class="k">${k}</span></div></li>`;
@@ -770,7 +770,7 @@ const allPhotos=()=>VISITS.map(enrich).flatMap(v=>v.photos.map(p=>({...p,vid:v.i
 function galleryHtml(){
   const E=VISITS.map(enrich).filter(v=>v.ph),tot=E.reduce((n,v)=>n+v.ph,0);let k=0;
   const top=`<div class="vtop"><a class="vback" href="#visits" data-r="visits" data-back>${ic('chevron-left','flip s20')}<span>${t('Back to visits')}</span></a></div>`;
-  const hd=`<div class="h"><span class="tile sm t-wine">${ic('camera')}</span><h2 id="ph-h" tabindex="-1">${t('Photos')}</h2><span class="pillnote">${ic('sparkles','s20')}${t('Illustrative data')}</span></div><p style="color:var(--ink-2);margin:-8px 0 16px">${t('{0} photos from {1} visits',bd(num(tot)),bd(num(E.length)))}</p>`;
+  const hd=`<div class="h"><span class="tile sm t-wine">${ic('camera')}</span><h2 id="ph-h" tabindex="-1">${t('Photos')}</h2></div><p style="color:var(--ink-2);margin:-8px 0 16px">${t('{0} photos from {1} visits',bd(num(tot)),bd(num(E.length)))}</p>`;
   const body=E.map(v=>`<section aria-label="${fmtD(v.date)}"><h3>${ic('calendar','s20')}${bd(fmtD(v.date))}<a href="#visit=${v.id}" data-r="visit:${v.id}">${t('Open visit')}</a></h3><ul class="pgrid">${v.photos.map(p=>{const i=k++;return `<li><button data-gopen="${i}" aria-label="${t('Open photo {0} of {1}: {2}',i+1,tot,t(p.title))} · ${fmtD(v.date)}"><img alt="${p.alt}" src="${photo(p)}"></button><span class="cap"><b>${bd(fmtD(v.date))}</b><span>${t(p.title)}</span></span></li>`}).join('')}</ul></section>`).join('');
   return top+hd+`<div class="pgal">${body}</div>`;
 }
