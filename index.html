@@ -597,7 +597,7 @@ function toast(m){const e=document.getElementById('toast');e.innerHTML=ic('circl
 
 function shopTile(){
   if(SHOPPH==='none')return `<button class="shopph empty" data-act="addshop" aria-label="${t('Add shop photo')}">${ic('camera')}<span class="lbl">${t('Add shop photo')}</span></button>`;
-  return `<button class="shopph" data-shopph aria-label="${t('View shop photo')}" aria-haspopup="dialog"><img src="${SHOPIMG.src}" alt="${t(SHOPIMG.alt)}" width="112" height="112"><span class="cam" aria-hidden="true">${ic('camera')}</span></button>`;
+  return `<button class="shopph" data-shopph aria-label="${t('View shop photo')}" aria-haspopup="dialog"><img src="${SHOPIMG.src}" alt="${t(SHOPIMG.alt)}" width="112" height="112"></button>`;
 }
 function hero(){
   let callBtn;
