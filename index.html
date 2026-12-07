@@ -643,7 +643,7 @@ function peopleCard(){
   const own=OWNPH==='has'?`<span class="av own"><img src="photos/owner-illustration.svg" alt="${t('Owner photo (illustration)')}" width="48" height="48"></span>`
     :`<span class="av own ar" lang="ar" aria-hidden="true">${ini(SHOP.owner)}</span>`;
   return `<section class="card" aria-labelledby="pp-h"><div class="h"><span class="tile sm t-wine">${ic('users')}</span><h2 id="pp-h">${t('People')}</h2></div>
-  <ul class="rows">${prow(own,t('Owner'),`<bdi class="ar" dir="rtl" lang="ar">${SHOP.owner}</bdi>`)}${prow(`<span class="av mer" aria-hidden="true">${ini(SHOP.merch)}</span>`,t('Merchandiser'),`<bdi>${SHOP.merch}</bdi>`)}${prow(`<span class="av sal" aria-hidden="true">${ini(SHOP.person)}</span>`,t('Salesperson'),`<bdi>${SHOP.person}</bdi>`)}</ul></section>`;
+  <ul class="rows">${prow(own,t('Owner'),`<bdi class="ar" dir="rtl" lang="ar">${SHOP.owner}</bdi>`)}${prow(`<span class="av sal" aria-hidden="true">${ini(SHOP.person)}</span>`,t('Salesperson'),`<bdi>${SHOP.person}</bdi>`)}</ul></section>`;
 }
 function contactCard(){
   const phone=PHONE==='has'?row('phone',t('Phone'),'<bdi dir="ltr">+966 50 123 4567</bdi>'):
