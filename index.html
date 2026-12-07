@@ -92,6 +92,24 @@ bdi{unicode-bidi:isolate}
 .facts dt{color:#f1dede}
 .facts div{display:grid;gap:2px}
 
+/* round 4: shop photo tile (banner) + People card avatars */
+.shopph{flex:none;width:112px;height:112px;border-radius:20px;overflow:hidden;border:1px solid #5c1a25;padding:0;background:#3b0d14;cursor:pointer;display:block;position:relative;color:#fff}
+.shopph img{width:100%;height:100%;object-fit:cover;display:block}
+.shopph:hover{border-color:var(--gold)}
+.shopph .cam{position:absolute;inset-block-end:6px;inset-inline-end:6px;width:32px;height:32px;border-radius:10px;background:#2b080d;border:1px solid #5c1a25;color:var(--gold);display:grid;place-items:center}
+.shopph .cam .i{width:20px;height:20px}
+.shopph.empty{border:2px dashed #a98e92;background:transparent;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;font-size:14px;line-height:1.25;padding:8px;color:#f1dede;font-family:inherit}
+.shopph.empty .i{color:var(--gold)}
+.shopph.empty:hover{background:#3b0d14}
+.btn[hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:16px;line-height:1;overflow:hidden;border:1px solid var(--line)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.own{background:var(--wine);border-color:var(--wine);color:#fff}
+.av.mer{background:var(--gold-t);border-color:#e6cf8a;color:var(--warn)}
+.av.sal{background:var(--neu-t);border-color:#d8cfcf;color:var(--neu)}
+.rows li.person{align-items:center}
+
 /* tabs: gold underline, same language as the app bar nav */
 .tabs{display:flex;gap:8px;margin-top:32px;border-bottom:1px solid var(--line)}
 
@@ -151,6 +169,7 @@ bdi{unicode-bidi:isolate}
   .cards{grid-template-columns:1fr}
 }
 @media (max-width:820px){
+  .shopph{width:96px;height:96px}
   .appbar-in{padding:12px 16px}.wrap{padding:0 16px 120px}
   .hero{padding:24px}
   .facts{grid-template-columns:repeat(2,1fr)}
@@ -163,6 +182,10 @@ bdi{unicode-bidi:isolate}
   .back span{display:none}
   .hero{padding:20px;border-radius:20px}
   .hhead{gap:16px;align-items:flex-start}
+  .shopph{width:76px;height:76px;border-radius:16px}
+  .hero h1{padding-inline-end:0}.badges{position:static;margin-top:10px}
+  .shopph .cam{inset-block-end:4px;inset-inline-end:4px;width:28px;height:28px;border-radius:8px}
+  .shopph.empty{padding:0}.shopph.empty .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .embw{width:64px;height:64px}
   .acts{gap:8px}
   .acts .btn{flex:1 1 auto;padding-inline:12px}
@@ -532,6 +555,7 @@ const Q=new URLSearchParams(location.search);
 const LANG=Q.get('lang')==='ar'?'ar':'en';
 const STATE=['loading','error'].includes(Q.get('state'))?Q.get('state'):'ready';
 let TIER=(Q.get('tier')||'bronze').toLowerCase();if(!['bronze','silver','gold','platinum'].includes(TIER))TIER='bronze'; // every shop is enrolled; Bronze is the starting tier
+const SHOPPH=Q.get('shopphoto')==='none'?'none':'has',OWNPH=Q.get('ownerphoto')==='none'?'none':'has'; // default shows both images
 const PHONE=Q.get('phone')==='has'?'has':'none'; // sample data has no phone, so default = missing
 document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
 const AR={
@@ -550,6 +574,8 @@ const AR={
 'Mock states':'حالات العرض','Tier:':'الفئة:','State:':'الحالة:','Phone:':'الهاتف:','Language:':'اللغة:','Missing':'مفقود','Has phone':'يوجد هاتف','None':'بدون','Ready':'جاهز','Loading':'تحميل','Error':'خطأ','English':'English','العربية':'العربية',
 'Would open the map (mock)':'سيفتح الخريطة (تجريبي)','Would start a call (mock)':'سيبدأ الاتصال (تجريبي)','Would open the zone picker (mock)':'سيفتح اختيار المنطقة (تجريبي)','Would open the phone editor (mock)':'سيفتح محرر الهاتف (تجريبي)','Shop':'المتجر'
 };
+Object.assign(AR,{'People':'الأشخاص','Owner':'المالك','Merchandiser':'المندوب','Salesperson':'مندوب المبيعات','Add shop photo':'إضافة صورة المتجر','Shop photo':'صورة المتجر','View shop photo':'عرض صورة المتجر','Shop photo (illustrative)':'صورة المتجر (توضيحية)',
+'Front of the car wash with drive-through bays and a sign':'واجهة المغسلة مع مسارات الغسيل واللافتة','Owner photo (illustration)':'صورة المالك (رسم توضيحي)','Shop photo:':'صورة المتجر:','Owner photo:':'صورة المالك:','Has photo':'يوجد صورة','Would open the photo picker (mock)':'سيفتح اختيار الصورة (تجريبي)'});
 const t=(k,...a)=>{let s=(LANG==='ar'&&AR[k])||k;a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
 const ic=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const TIERS={
@@ -563,16 +589,23 @@ const TIMG={Bronze:'bronze.svg',Silver:'silver.svg',Gold:'gold.png',Platinum:'pl
 const timg=(n,sz,c='')=>`<img class="tm ${c}" src="tiers/${TIMG[n]}" width="${sz}" height="${sz}" alt="">`;
 const ORDER=['Bronze','Silver','Gold','Platinum'];
 const TN=TIER[0].toUpperCase()+TIER.slice(1);
-const SHOP={name:'مغسلة بخيته عوده سالم العرفي لخدمات السيارات',code:'WJ1948',person:'Mohammed Abdu Arif Ibrahim',addrEn:'Jeddah, Al Safa,',addrAr:'شارع أم الغرى',coords:'21.5433, 39.1728'};
+const SHOP={name:'مغسلة بخيته عوده سالم العرفي لخدمات السيارات',code:'WJ1948',person:'Mohammed Abdu Arif Ibrahim',owner:'عوض سالم العرفي',merch:'Fahd Essam Eleqali',addrEn:'Jeddah, Al Safa,',addrAr:'شارع أم الغرى',coords:'21.5433, 39.1728'};
+const SHOPIMG={src:'photos/shop-front.jpg',title:'Shop photo',alt:'Front of the car wash with drive-through bays and a sign',shop:1};
+const ini=n=>{const w=n.trim().split(/\s+/);return (w[0][0]+(w[1]?w[1][0]:'')).toUpperCase()};
 const num=n=>n.toLocaleString(LANG==='ar'?'ar-SA-u-nu-arab':'en-US');
 function toast(m){const e=document.getElementById('toast');e.innerHTML=ic('circle-check','s20')+'<span>'+m+'</span>';e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2400)}
 
+function shopTile(){
+  if(SHOPPH==='none')return `<button class="shopph empty" data-act="addshop" aria-label="${t('Add shop photo')}">${ic('camera')}<span class="lbl">${t('Add shop photo')}</span></button>`;
+  return `<button class="shopph" data-shopph aria-label="${t('View shop photo')}" aria-haspopup="dialog"><img src="${SHOPIMG.src}" alt="${t(SHOPIMG.alt)}" width="112" height="112"><span class="cam" aria-hidden="true">${ic('camera')}</span></button>`;
+}
 function hero(){
   let callBtn;
   if(PHONE==='has')callBtn=`<button class="btn gold" data-act="call">${ic('phone','s20')}${t('Call shop')}</button>`;
   else callBtn=`<button class="btn ghost" data-act="phone">${ic('plus','s20')}${t('Add phone number')}</button>`;
   return `<section class="hero" aria-labelledby="shop-h">
   <div class="hhead">
+    ${shopTile()}
     <div class="hmain">
       <h1 id="shop-h" class="ar" lang="ar">${SHOP.name}</h1>
       <p class="meta"><span>${ic('hash','s20')}${t('Shop code {0}',`<bdi>${SHOP.code}</bdi>`)}</span><span>${ic('map-pin','s20')}${t('Jeddah')}</span></p>
@@ -605,11 +638,18 @@ function tierCard(){
   ${prog}<ol class="ladder" aria-label="${t('Tier')}">${ladder}</ol></section>`;
 }
 function row(icon,label,val,cls=''){return `<li><span class="tile sm t-na">${ic(icon)}</span><div class="lv ${cls}"><span>${label}</span><b>${val}</b></div></li>`}
+function prow(av,label,val){return `<li class="person">${av}<div class="lv"><span>${label}</span><b>${val}</b></div></li>`}
+function peopleCard(){
+  const own=OWNPH==='has'?`<span class="av own"><img src="photos/owner-illustration.svg" alt="${t('Owner photo (illustration)')}" width="48" height="48"></span>`
+    :`<span class="av own ar" lang="ar" aria-hidden="true">${ini(SHOP.owner)}</span>`;
+  return `<section class="card" aria-labelledby="pp-h"><div class="h"><span class="tile sm t-wine">${ic('users')}</span><h2 id="pp-h">${t('People')}</h2></div>
+  <ul class="rows">${prow(own,t('Owner'),`<bdi class="ar" dir="rtl" lang="ar">${SHOP.owner}</bdi>`)}${prow(`<span class="av mer" aria-hidden="true">${ini(SHOP.merch)}</span>`,t('Merchandiser'),`<bdi>${SHOP.merch}</bdi>`)}${prow(`<span class="av sal" aria-hidden="true">${ini(SHOP.person)}</span>`,t('Salesperson'),`<bdi>${SHOP.person}</bdi>`)}</ul></section>`;
+}
 function contactCard(){
   const phone=PHONE==='has'?row('phone',t('Phone'),'<bdi dir="ltr">+966 50 123 4567</bdi>'):
    `<li class="empty-row"><span class="tile sm t-na">${ic('phone')}</span><div class="lv miss"><span>${t('Phone')}</span><b>${t('No phone number yet')}</b></div><button class="btn text" data-act="phone">${t('Add phone number')}</button></li>`;
   return `<section class="card" aria-labelledby="c-h"><div class="h"><span class="tile sm t-wine">${ic('user')}</span><h2 id="c-h">${t('Contact')}</h2></div>
-  <ul class="rows">${row('user',t('Sales contact person'),`<bdi>${SHOP.person}</bdi>`)}${phone}${row('hash',t('Shop code'),`<bdi>${SHOP.code}</bdi>`)}</ul></section>`;
+  <ul class="rows">${phone}${row('hash',t('Shop code'),`<bdi>${SHOP.code}</bdi>`)}</ul></section>`;
 }
 function detailsCard(){
   return `<section class="card" aria-labelledby="d-h"><div class="h"><span class="tile sm t-wine">${ic('building-2')}</span><h2 id="d-h">${t('Shop details')}</h2></div>
@@ -628,14 +668,15 @@ function view(){
   if(STATE==='loading')return `<div class="top"><span class="back">${ic('arrow-left','flip')}</span></div><div class="skel" style="height:360px" aria-hidden="true"></div><p class="loadmsg" role="status">${ic('refresh-cw','s20')}${t('Loading shop details…')}</p><div class="cards" aria-hidden="true"><div class="skel" style="height:300px"></div><div class="skel" style="height:300px"></div></div>`;
   const back=`<div class="top"><a class="back" href="#" aria-label="${t('Back to shops')}">${ic('arrow-left','flip')}<span>${t('Back to shops')}</span></a></div>`;
   if(STATE==='error')return back+`<div class="err" role="alert"><span class="tile t-bad">${ic('triangle-alert')}</span><strong>${t('Couldn’t load this shop')}</strong><p>${t('Check your connection and try again.')}</p><button class="btn gold" data-act="retry">${ic('refresh-cw','s20')}${t('Try again')}</button></div>`;
-  return back+hero()+tabs()+`<div class="tp" id="tp-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="cards"><div class="col">${tierCard()}${locCard()}</div><div class="col">${contactCard()}${detailsCard()}</div></div></div><div class="tp" id="tp-visits" role="tabpanel" aria-labelledby="tab-visits" hidden></div>`;
+  return back+hero()+tabs()+`<div class="tp" id="tp-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="cards"><div class="col">${tierCard()}${locCard()}</div><div class="col">${peopleCard()}${contactCard()}${detailsCard()}</div></div></div><div class="tp" id="tp-visits" role="tabpanel" aria-labelledby="tab-visits" hidden></div>`;
 }
 document.getElementById('root').innerHTML=view();
 document.getElementById('brand').textContent=t('Super Stars');
 document.getElementById('nav').innerHTML=['Routes','Visits','Shops','Reports'].map(n=>`<a href="${n==='Visits'?'#visits':'#'}" ${n==='Visits'?'data-r="visits"':''} ${n==='Shops'?'aria-current="page"':''}>${t(n)}</a>`).join('');
 document.title=t('Overview')+' · '+t('Super Stars');
-const MSG={call:'Would start a call (mock)',map:'Would open the map (mock)',zone:'Would open the zone picker (mock)',phone:'Would open the phone editor (mock)'};
+const MSG={addshop:'Would open the photo picker (mock)',call:'Would start a call (mock)',map:'Would open the map (mock)',zone:'Would open the zone picker (mock)',phone:'Would open the phone editor (mock)'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='retry'){const u=new URL(location);u.searchParams.delete('state');location.href=u;return}toast(t(MSG[a.dataset.act]))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shopph]');if(b)openLb(0,b,[SHOPIMG])});
 /* dev panel: demo tool, outside the product layout */
 (function(){const d=document.getElementById('dev');
  const set=(k,v)=>{const u=new URL(location);if(v==null)u.searchParams.delete(k);else u.searchParams.set(k,v);location.href=u};
@@ -644,6 +685,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   grp('Tier:','tier',[['bronze','Bronze'],['silver','Silver'],['gold','Gold'],['platinum','Platinum']],TIER)+
   grp('State:','state',[['ready','Ready'],['loading','Loading'],['error','Error']],STATE)+
   grp('Phone:','phone',[['none','Missing'],['has','Has phone']],PHONE)+
+  grp('Shop photo:','shopphoto',[['has','Has photo'],['none','Missing']],SHOPPH)+
+  grp('Owner photo:','ownerphoto',[['has','Has photo'],['none','Missing']],OWNPH)+
   grp('Visits:','visits',[['has','Has visits'],['none','No visits']],Q.get('visits')==='none'?'none':'has')+
   grp('Language:','lang',[['en','English'],['ar','العربية']],LANG)+`</div>`;
  const p=document.getElementById('dev-p'),b=document.getElementById('dev-b');
@@ -683,7 +726,7 @@ const PH={
   storefront:(a,b)=>`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#d9d2d2"/><rect y="210" width="400" height="90" fill="#9c9494"/><rect x="40" y="70" width="320" height="140" fill="${a}"/><rect x="40" y="70" width="320" height="26" fill="${b}"/><rect x="62" y="116" width="110" height="94" fill="#2b2626"/><rect x="196" y="116" width="142" height="60" fill="#efe9e9"/><rect x="206" y="126" width="30" height="40" fill="#dd042b"/><rect x="244" y="126" width="30" height="40" fill="#e6b103"/><rect x="282" y="126" width="46" height="40" fill="#252525"/></svg>`,
   shelves:(a,b)=>`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#e9dde0"/><rect x="30" y="30" width="340" height="240" fill="#fff" stroke="#b8a9ad" stroke-width="4"/>${[0,1,2].map(i=>`<rect x="30" y="${100+i*60}" width="340" height="6" fill="#b8a9ad"/>`+[0,1,2,3,4,5,6,7].map(j=>`<rect x="${44+j*41}" y="${58+i*60}" width="30" height="42" rx="3" fill="${(i+j)%2?a:b}"/>`).join('')).join('')}</svg>`
 };
-const photo=p=>'data:image/svg+xml;utf8,'+encodeURIComponent(PH[p.src](p.a,p.b));
+const photo=p=>p.shop?p.src:'data:image/svg+xml;utf8,'+encodeURIComponent(PH[p.src](p.a,p.b));
 const PHOTOS=[
  {src:'storefront',a:'#8d6e63',b:'#dd042b',title:'Storefront',alt:'Shop exterior with red signboard and open entrance',off:1},
  {src:'shelves',a:'#dd042b',b:'#e6b103',title:'Shelf display',alt:'Shelves stocked with oil bottles in red and gold',off:8,rel:'Stock on hand'},
@@ -937,7 +980,10 @@ const lb=document.getElementById('lb');let cur=0,opener=null,LP=[];
 document.getElementById('lb').setAttribute('aria-label',t('Photo viewer'));
 document.getElementById('lb-x').innerHTML=ic('x','s20')+t('Close');document.getElementById('lb-prev').innerHTML=ic('chevron-left','flip s20')+t('Prev');document.getElementById('lb-next').innerHTML=t('Next')+ic('chevron-right','flip s20');
 function show(){
-  const p=LP[cur],v=p.vid?VISITS.find(x=>x.id===p.vid):VISITS[curVisit()];
+  const p=LP[cur];
+  document.getElementById('lb-prev').hidden=document.getElementById('lb-next').hidden=LP.length<2;
+  if(p.shop){document.getElementById('lb-stage').innerHTML=`<img alt="${t(p.alt)}" src="${p.src}">`;document.getElementById('lb-t').innerHTML=ic('camera')+t('Shop photo');document.getElementById('lb-c').innerHTML=ic('image','s20')+t('Shop photo (illustrative)');document.getElementById('lb-th').innerHTML='';return}
+  const v=p.vid?VISITS.find(x=>x.id===p.vid):VISITS[curVisit()];
   document.getElementById('lb-stage').innerHTML=`<img alt="${p.alt}" src="${photo(p)}">`;
   document.getElementById('lb-t').innerHTML=ic('camera')+t(p.title);
   document.getElementById('lb-c').innerHTML=ic('clock','s20')+t('Photo {0} of {1}',cur+1,LP.length)+' · '+(p.vid?bd(fmtD(v.date))+' · ':'')+tmv(addMin(v.s,p.off),v.ap);
