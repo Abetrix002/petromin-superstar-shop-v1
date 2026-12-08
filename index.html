@@ -289,7 +289,7 @@ html{scrollbar-gutter:stable}
 .vc .d{font-size:18px;font-weight:600;line-height:1.35}
 .vc .m{display:flex;flex-wrap:wrap;gap:2px 20px;color:var(--ink-2)}
 .vc .m span{display:inline-flex;gap:8px;align-items:center}
-.vc .stats{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:6px}
+.vc .stats{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:6px;background:none;border:0;border-radius:0;overflow:visible;padding:0}
 .vc .stats span{display:inline-flex;gap:8px;align-items:center}
 .vc .stats .star{color:var(--gold)}
 .vc .end{display:flex;gap:12px;align-items:center;color:var(--ink-2)}
@@ -338,6 +338,24 @@ section.sec{margin-top:40px}
 .chk .lbl{flex:1;min-width:0}
 .chk .lbl b{display:block;font-weight:600}
 .chk .lbl span{color:var(--ink-2)}
+.subt{color:var(--ink-2);margin:-8px 0 16px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.seg i{display:block;height:8px;border-radius:999px;background:var(--ok)}
+.seg i.bad{background:var(--bad)}.seg i.skip{background:var(--gold)}
+.mis{list-style:none;padding:0;margin:0}
+.mis li{display:grid;grid-template-columns:32px 44px minmax(0,1fr) auto;gap:16px;align-items:center;position:relative;padding:14px 0}
+.mis li::before{content:"";position:absolute;inset-inline-start:15px;top:0;bottom:0;width:2px;background:var(--line)}
+.mis li:first-child::before{top:50%}.mis li:last-child::before{bottom:50%}
+.mis .n{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid;background:#fff}
+.mis .n.ok{border-color:var(--ok);background:var(--ok-t);color:var(--ok)}.mis .n.bad{border-color:var(--bad);background:var(--bad-t);color:var(--bad)}.mis .n.warn{border-color:var(--warn);background:var(--warn-t);color:var(--warn)}
+.mis .lbl{min-width:0}.mis .lbl b{display:block;font-weight:600}.mis .lbl span{color:var(--ink-2)}
+.mis .act{display:flex;align-items:center;gap:12px}
+@media (max-width:520px){
+  .mcard{padding:16px}
+  .mis li{grid-template-columns:32px 44px minmax(0,1fr);row-gap:8px}
+  .mis .act{grid-column:3}
+}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;font-weight:600;flex:none}
 .pill .i{width:20px;height:20px}
 .thumb{width:64px;height:48px;border-radius:10px;overflow:hidden;border:1px solid var(--line);padding:0;cursor:pointer;flex:none;background:#eee}
@@ -579,6 +597,10 @@ dialog#lb :focus-visible,.menu :focus-visible{outline-color:#fff}
   <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
   <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
 <symbol id="i-check-x" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-frame" viewBox="0 0 24 24"><rect width="16" height="18" x="4" y="3" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m20 16-3.5-3.5a2 2 0 0 0-2.8 0L6 20"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+<symbol id="i-skip-forward" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></symbol>
 
@@ -611,7 +633,7 @@ const AR={
 'Bronze':'برونزي','Silver':'فضي','Gold':'ذهبي','Platinum':'بلاتيني','Not in programme':'خارج البرنامج',
 'Contact':'التواصل','Sales contact person':'مسؤول المبيعات','Phone':'الهاتف','No phone number yet':'لا يوجد رقم هاتف بعد','Shop code':'رمز المتجر',
 'Shop details':'تفاصيل المتجر','Address':'العنوان','Onboarding date':'تاريخ الانضمام','Location':'الموقع','Region':'المنطقة الإدارية','Western':'الغربية','City':'المدينة','Coordinates':'الإحداثيات',
-'Loyalty and tier':'الولاء والفئة','Illustrative data':'بيانات توضيحية','{0} tier':'الفئة {0}','{0} of {1} points':'{0} من {1} نقطة','{0} points to {1}':'{0} نقطة للوصول إلى {1}','Top tier reached':'وصل إلى أعلى فئة','Highest tier. Keep visits and checks on track to stay here.':'أعلى فئة. حافظ على الزيارات والفحوصات للبقاء فيها.',
+'Loyalty and tier':'الولاء والفئة','Illustrative data':'بيانات توضيحية','{0} tier':'الفئة {0}','{0} of {1} points':'{0} من {1} نقطة','{0} points to {1}':'{0} نقطة للوصول إلى {1}','Top tier reached':'وصل إلى أعلى فئة','Highest tier. Keep visits and missions on track to stay here.':'أعلى فئة. حافظ على الزيارات والمهام للبقاء فيها.',
 'Current':'الحالية','Reached':'تم بلوغها','Locked':'مقفلة','{0} points':'{0} نقطة','Progress to {0}':'التقدم نحو {0}',
 
 'Map preview (placeholder)':'معاينة الخريطة (تجريبية)','Illustrative coordinates':'إحداثيات توضيحية',
@@ -673,7 +695,7 @@ function tierCard(){
   const prog=T.next?`<div class="prog"><div class="prog-top"><b>${t('Progress to {0}',t(T.next))}</b><span>${t('{0} of {1} points',num(T.pts),num(T.nextAt))}</span></div>
     <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${t('Progress to {0}',t(T.next))}"><i style="width:${pct}%;background:${T.bar}"></i></div>
     <p style="margin-top:8px;color:var(--ink-2)">${t('{0} points to {1}',num(T.nextAt-T.pts),t(T.next))}</p></div>`
-   :`<div class="prog"><div class="prog-top"><b>${t('Top tier reached')}</b><span>${t('{0} points',num(T.pts))}</span></div><div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="${t('Top tier reached')}"><i style="width:100%;background:${T.bar}"></i></div><p style="margin-top:8px;color:var(--ink-2)">${t('Highest tier. Keep visits and checks on track to stay here.')}</p></div>`;
+   :`<div class="prog"><div class="prog-top"><b>${t('Top tier reached')}</b><span>${t('{0} points',num(T.pts))}</span></div><div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="${t('Top tier reached')}"><i style="width:100%;background:${T.bar}"></i></div><p style="margin-top:8px;color:var(--ink-2)">${t('Highest tier. Keep visits and missions on track to stay here.')}</p></div>`;
   const ladder=ORDER.map((n,i)=>{const L=TIERS[n];const st=i<idx?'Reached':i===idx?'Current':'Locked';
     return `<li class="${i<idx?'done':''}" ${i===idx?'aria-current="step"':''}>${timg(n,56)}<b>${t(n)}</b><span class="s">${t(st)}</span></li>`}).join('');
   return `<section class="card" id="lt-sec" aria-labelledby="lt-h"><div class="h"><span class="tile sm t-wine">${ic('medal')}</span><h2 id="lt-h" tabindex="-1">${t('Loyalty and tier')}</h2></div>
@@ -741,15 +763,15 @@ Object.assign(AR,{
 'View all':'عرض الكل','Open visit':'فتح الزيارة','{0} photos from {1} visits':'{0} صور من {1} زيارات',
 'Visits for this shop':'زيارات هذا المتجر','Total visits':'إجمالي الزيارات','Last visit':'آخر زيارة','Pass rate':'نسبة النجاح','All':'الكل','Passed':'ناجحة','Needs attention':'يحتاج متابعة',
 'Pass':'ناجح','Attention':'انتباه','Fail':'فشل','No proof':'بلا إثبات','Not assessed':'لم يُقيَّم',
-'{0} of {1} checks passed':'{0} من {1} فحوصات ناجحة','No checks submitted':'لم تُسلَّم فحوصات','{0} photo':'{0} صورة','{0} photos':'{0} صور','Rating, {0} of 5':'التقييم {0} من 5',
+'Missions {0}':'المهام {0}','Feedback {0} passed':'الملاحظات الناجحة {0}','No feedback submitted':'لم تُسلَّم ملاحظات','No feedback was submitted.':'لم تُسلَّم ملاحظات.','{0} photo':'{0} صورة','{0} photos':'{0} صور','Rating, {0} of 5':'التقييم {0} من 5',
 'No visits yet':'لا توجد زيارات بعد','This shop has not been visited since it was onboarded. Visits appear here once a merchandiser completes one.':'لم تتم زيارة هذا المتجر منذ انضمامه. تظهر الزيارات هنا بعد أن يُكمل المندوب زيارة.',
 'No visits match this filter':'لا توجد زيارات مطابقة لهذه التصفية','Show all visits':'عرض كل الزيارات','Showing {0} of {1} visits':'عرض {0} من {1} زيارات',
 'Tab: Visits':'تبويب الزيارات','Back to visits':'العودة إلى الزيارات','Visit {0} of {1}':'الزيارة {0} من {1}','Newer visit':'زيارة أحدث','Older visit':'زيارة أقدم','More actions':'المزيد من الإجراءات','Visit':'زيارة',
 'Flag':'تمييز','Flagged':'تم التمييز','Escalate':'تصعيد','Export':'تصدير','Share':'مشاركة',
-'Visit completed. All checks passed':'اكتملت الزيارة واجتازت كل الفحوصات','Needs follow-up: {0} of {1} checks need attention':'تحتاج متابعة: {0} من {1} فحوصات تحتاج انتباهًا',
+'Visit completed. All feedback passed':'اكتملت الزيارة واجتازت كل الملاحظات','Needs follow-up: {0} of {1} feedback items need attention':'تحتاج متابعة: {0} من {1} ملاحظات تحتاج انتباهًا','{0} of {1} missions done':'أُنجزت {0} من {1} مهام','All 5 missions done. No action needed.':'أُنجزت المهام الخمس. لا حاجة لأي إجراء.','Only the check-in was done. No photos or feedback were submitted.':'تم تسجيل الوصول فقط. لم تُرفع صور ولم تُسلَّم ملاحظات.',
 'Completed, but no proof submitted':'اكتملت الزيارة لكن بدون إثباتات','No photos and no shop feedback were submitted.':'لم تُرفع صور ولم يُسلَّم تقييم للمتجر.','No action needed.':'لا حاجة لأي إجراء.',
 'Follow-up assigned to {0}, due {1}':'تم إسناد المتابعة إلى {0}، الاستحقاق {1}','Create follow-up':'إنشاء متابعة','Mark resolved':'تحديد كمحلولة',
-'Checks':'الفحوصات','Rating':'التقييم','Photos':'الصور','Time on site':'المدة في المتجر','{0} min':'{0} دقيقة','{0} pm':'{0} م','{0} am':'{0} ص',
+'Missions':'المهام','Feedback':'الملاحظات','Rating':'التقييم','Photos':'الصور','Time on site':'المدة في المتجر','{0} min':'{0} دقيقة','{0} pm':'{0} م','{0} am':'{0} ص',
 'Show photo of {0}':'عرض صورة: {0}','Stock on hand':'المخزون المتوفر','Shop feel':'انطباع المتجر','Programme engagement':'التفاعل مع البرنامج','Super Star partner':'شريك سوبر ستارز','Posters':'الملصقات',
 'Well stocked':'مخزون جيد','Low stock':'مخزون منخفض','Out of stock':'مخزون نافد','Positive':'إيجابي','Neutral':'محايد','Negative':'سلبي','Engaged':'متفاعل','Partly engaged':'تفاعل جزئي','Not engaged':'غير متفاعل','Partial':'جزئي',
 'Both posters up':'الملصقان معلّقان','One poster missing':'ملصق واحد مفقود','No posters':'لا توجد ملصقات',
@@ -757,9 +779,12 @@ Object.assign(AR,{
 'No photos yet':'لا توجد صور بعد','The merchandiser didn’t upload any photos.':'لم يرفع المندوب أي صور.','Ask for photos':'طلب الصور',
 'Comment':'ملاحظة المندوب','Show English translation':'عرض الترجمة الإنجليزية','Show original':'عرض النص الأصلي','Auto-translated, may be inaccurate.':'ترجمة آلية وقد تكون غير دقيقة.','No comment was left.':'لم تُترك ملاحظة.',
 'More details':'مزيد من التفاصيل','Completed by':'أنجزها','Started':'البدء','Completed':'الاكتمال','Duration':'المدة','Task':'المهمة','Pre Registration':'التسجيل المسبق','Timeline':'الجدول الزمني',
-'Arrived, started Pre Registration':'وصل وبدأ التسجيل المسبق','Photo uploaded':'رُفعت صورة','Shop feedback submitted':'سُلِّم تقييم المتجر','Visit completed':'اكتملت الزيارة',
+'Arrived, started Pre Registration':'وصل وبدأ التسجيل المسبق','Merchandiser’s assessment at the end of the visit · issues first':'تقييم المندوب في نهاية الزيارة · المشكلات أولًا','{0} of {1} done during the visit':'أُنجزت {0} من {1} أثناء الزيارة','{0} of {1} done':'أُنجزت {0} من {1}','Missions completed':'اكتملت المهام',
+'Check in at the shop':'تسجيل الوصول إلى المتجر','Shelf photo':'صورة الرف','Put up posters':'تعليق الملصقات','Stock count':'جرد المخزون','Programme briefing':'شرح البرنامج',
+'Done':'تم','Not done':'لم يتم','Skipped':'تم التخطي','{0} · {1} m from the shop':'{0}، على بُعد {1} م من المتجر','No check-in recorded':'لم يُسجَّل وصول','Photo submitted':'أُرسلت صورة','No proof submitted':'لم يُرسل إثبات','{0} posters visible':'ملصقات ظاهرة: {0}','{0} units, {1} SKUs':'{0} وحدة، {1} أصناف','Owner confirmed':'أكّد المالك','Owner not present':'المالك غير موجود',
+'Photo uploaded':'رُفعت صورة','Feedback submitted':'سُلِّمت الملاحظات','Visit completed':'اكتملت الزيارة',
 'Assign to':'إسناد إلى','Due':'الاستحقاق','Note':'ملاحظة','Area team':'فريق المنطقة','Merchandiser (revisit)':'المندوب (إعادة زيارة)','Supplier rep':'مندوب المورد','Tomorrow':'غدًا','In 3 days':'بعد 3 أيام','Next week':'الأسبوع القادم','Cancel':'إلغاء',
-'Fix low stock and the missing second poster, then revisit.':'معالجة المخزون المنخفض والملصق الثاني المفقود ثم إعادة الزيارة.',
+'Put up the missing poster, finish the stock count, fix low stock, then revisit.':'تعليق الملصق المفقود وإكمال جرد المخزون ومعالجة المخزون المنخفض ثم إعادة الزيارة.','Fix low stock and the missing second poster, then revisit.':'معالجة المخزون المنخفض والملصق الثاني المفقود ثم إعادة الزيارة.',
 'Link copied':'تم نسخ الرابط','Escalated to the area manager (mock)':'تم التصعيد إلى مدير المنطقة (تجريبي)','Export started (mock)':'بدأ التصدير (تجريبي)','Flagged for review':'تم التمييز للمراجعة','Flag removed':'أُزيل التمييز','Follow-up created':'تم إنشاء المتابعة','Photo request sent (mock)':'تم إرسال طلب الصور (تجريبي)',
 'Close':'إغلاق','Prev':'السابق','Next':'التالي','Photo {0} of {1}':'الصورة {0} من {1}','Open photo {0} of {1}: {2}':'فتح الصورة {0} من {1}: {2}','Visits:':'الزيارات:','Has visits':'توجد زيارات','No visits':'بدون زيارات','Photo viewer':'عارض الصور'
 });
@@ -781,6 +806,22 @@ const CHK=[
  {l:'Super Star partner',i:'badge-check',v:{o:'Pass',w:'Partial',b:'Fail'}},
  {l:'Posters',i:'image',v:{o:'Both posters up',w:'One poster missing',b:'No posters'}}
 ];
+const MIS=[
+ {l:'Check in at the shop',i:'map-pin'},{l:'Shelf photo',i:'camera'},{l:'Put up posters',i:'frame'},{l:'Stock count',i:'hash'},{l:'Programme briefing',i:'megaphone'}
+];
+const MS={d:'ok',x:'bad',s:'warn'},MI={ok:'circle-check',bad:'circle-x',warn:'skip-forward'},MW={ok:'Done',bad:'Not done',warn:'Skipped'};
+function missions(v){
+  const sh=PHOTOS.findIndex(p=>p.title==='Shelf display'),po=PHOTOS.findIndex(p=>p.rel==='Posters');
+  return [...v.m].map((c,i)=>{
+    const s=MS[c];let proof,ph=-1;
+    if(i===0)proof=s==='ok'?t('{0} · {1} m from the shop',tmv(v.s,v.ap),bd(num(v.dist))):t('No check-in recorded');
+    else if(i===1){proof=s==='ok'?t('Photo submitted'):t('No proof submitted');if(s==='ok'&&v.ph>sh)ph=sh}
+    else if(i===2){proof=s==='ok'?t('{0} posters visible',bd(num(v.po))):t('No proof submitted');if(s==='ok'&&v.ph>po)ph=po}
+    else if(i===3)proof=s==='ok'?t('{0} units, {1} SKUs',bd(num(v.units)),bd(num(v.sk))):t('No proof submitted');
+    else proof=s==='ok'?t('Owner confirmed'):s==='warn'?t(v.why):t('No proof submitted');
+    return {...MIS[i],s,proof,ph};
+  });
+}
 const SMAP={o:'ok',w:'warn',b:'bad',n:'na'};
 const SI={ok:'circle-check',warn:'triangle-alert',bad:'circle-x',na:'circle-minus'};
 const SW={ok:'Pass',warn:'Attention',bad:'Fail',na:'Not assessed'};
@@ -788,13 +829,13 @@ const TW={ok:'Pass',warn:'Attention',bad:'Fail',na:'No proof'};
 const PEOPLE={f:['Firas Issam Ahmed Al-Aqili','فراس عصام أحمد العقيلي'],m:['Mona Saleh Al-Harbi','منى صالح الحربي'],k:['Khalid Nasser Al-Zahrani','خالد ناصر الزهراني']};
 /* mock visits. q: one letter per check (o pass, w attention, b fail, n not assessed) */
 const VD=[
- {id:'1048',date:'2026-11-29',s:'4:11',e:'4:23',ap:'pm',by:'f',rating:2,ph:4,q:'wobnw',cm:'المخزون منخفض ولا يوجد ملصق ثانٍ. يحتاج إلى متابعة.',tr:'Stock is low and the second poster is missing. Needs follow-up.'},
- {id:'1041',date:'2026-11-22',s:'10:05',e:'10:19',ap:'am',by:'m',rating:5,ph:3,q:'ooooo',cm:'المحل نظيف والمخزون ممتاز والبرنامج يعمل بشكل جيد.',tr:'The shop is clean, stock is excellent and the programme is running well.'},
- {id:'1033',date:'2026-11-15',s:'1:30',e:'1:41',ap:'pm',by:'f',rating:3,ph:4,q:'oooow',cm:'كل شيء جيد عدا الملصق الثاني، سيُعلَّق في الزيارة القادمة.',tr:'All good except the second poster, which will go up on the next visit.'},
- {id:'1027',date:'2026-11-08',s:'11:20',e:'11:27',ap:'am',by:'k',rating:0,ph:0,q:'',np:1,cm:'',tr:''},
- {id:'1019',date:'2026-10-31',s:'3:02',e:'3:15',ap:'pm',by:'m',rating:4,ph:2,q:'ooooo',cm:'الموقع جيد المحل جيد يشتغل في زيت الديزل والبنزين تشغيل برنامج',tr:'Good location, good shop. Works in diesel oil and petrol. Programme running.'},
- {id:'1012',date:'2026-10-24',s:'9:48',e:'10:01',ap:'am',by:'f',rating:5,ph:4,q:'ooooo',cm:'المخزون كامل والملصقات في أماكنها.',tr:'Stock is complete and the posters are in place.'},
- {id:'1006',date:'2026-10-17',s:'12:15',e:'12:30',ap:'pm',by:'k',rating:4,ph:3,q:'ooooo',cm:'زيارة جيدة بدون ملاحظات.',tr:'A good visit, no remarks.'}
+ {id:'1048',date:'2026-11-29',s:'4:11',e:'4:23',ap:'pm',by:'f',rating:2,ph:4,q:'wobnw',m:'ddxxs',dist:38,why:'Owner not present',cm:'المخزون منخفض ولا يوجد ملصق ثانٍ. يحتاج إلى متابعة.',tr:'Stock is low and the second poster is missing. Needs follow-up.'},
+ {id:'1041',date:'2026-11-22',s:'10:05',e:'10:19',ap:'am',by:'m',rating:5,ph:3,q:'ooooo',m:'ddddd',dist:21,units:14,sk:3,po:2,cm:'المحل نظيف والمخزون ممتاز والبرنامج يعمل بشكل جيد.',tr:'The shop is clean, stock is excellent and the programme is running well.'},
+ {id:'1033',date:'2026-11-15',s:'1:30',e:'1:41',ap:'pm',by:'f',rating:3,ph:4,q:'oooow',m:'ddxdd',dist:45,units:9,sk:3,po:1,cm:'كل شيء جيد عدا الملصق الثاني، سيُعلَّق في الزيارة القادمة.',tr:'All good except the second poster, which will go up on the next visit.'},
+ {id:'1027',date:'2026-11-08',s:'11:20',e:'11:27',ap:'am',by:'k',rating:0,ph:0,q:'',np:1,m:'dxxxx',dist:62,cm:'',tr:''},
+ {id:'1019',date:'2026-10-31',s:'3:02',e:'3:15',ap:'pm',by:'m',rating:4,ph:2,q:'ooooo',m:'ddddd',dist:30,units:11,sk:3,po:2,cm:'الموقع جيد المحل جيد يشتغل في زيت الديزل والبنزين تشغيل برنامج',tr:'Good location, good shop. Works in diesel oil and petrol. Programme running.'},
+ {id:'1012',date:'2026-10-24',s:'9:48',e:'10:01',ap:'am',by:'f',rating:5,ph:4,q:'ooooo',m:'ddddd',dist:17,units:18,sk:4,po:2,cm:'المخزون كامل والملصقات في أماكنها.',tr:'Stock is complete and the posters are in place.'},
+ {id:'1006',date:'2026-10-17',s:'12:15',e:'12:30',ap:'pm',by:'k',rating:4,ph:3,q:'ooooo',m:'ddddd',dist:26,units:12,sk:3,po:2,cm:'زيارة جيدة بدون ملاحظات.',tr:'A good visit, no remarks.'}
 ].sort((a,b)=>b.date.localeCompare(a.date));
 const VISITS=Q.get('visits')==='none'?[]:VD;
 const fmtD=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString(LANG==='ar'?'ar-SA-u-ca-gregory-nu-arab':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -807,7 +848,8 @@ function enrich(v){
   const q=v.np?[]:[...v.q].map((c,i)=>({l:CHK[i].l,i:CHK[i].i,s:SMAP[c],v:c==='n'?'':CHK[i].v[c]}));
   const attn=q.filter(x=>x.s!=='ok');
   const tone=v.np?'na':attn.length?(attn.some(x=>x.s==='bad')?'bad':'warn'):'ok';
-  return {...v,q,attn,tone,dur:mins(v.s,v.e),pass:q.length-attn.length,photos:PHOTOS.slice(0,v.ph)};
+  const ms=missions(v);
+  return {...v,q,attn,tone,ms,md:ms.filter(x=>x.s==='ok').length,dur:mins(v.s,v.e),pass:q.length-attn.length,photos:PHOTOS.slice(0,v.ph)};
 }
 const stars=n=>`<span class="stars" role="img" aria-label="${t('Rating, {0} of 5',n)}">${[1,2,3,4,5].map(i=>`<svg class="i ${i<=n?'fill':'off'}" aria-hidden="true"><use href="#i-star"/></svg>`).join('')}</span>`;
 const VS={view:null,filter:'all',listY:0,showTr:{},fu:{},flag:{},menu:false,more:Q.get('more')==='1'};
@@ -823,7 +865,7 @@ function summaryHtml(E){
 }
 const matches=(v,f)=>f==='all'||(f==='pass'?v.tone==='ok':v.tone!=='ok');
 function cardHtml(v){
-  const checks=v.np?`<span>${ic('list-checks','s20')}${t('No checks submitted')}</span>`:`<span>${ic('list-checks','s20')}${t('{0} of {1} checks passed',bd(num(v.pass)),bd(num(v.q.length)))}</span>`;
+  const checks=`<span>${ic('target','s20')}${t('Missions {0}',bd(num(v.md)+'/'+num(5)))}</span>`+(v.np?`<span>${ic('list-checks','s20')}${t('No feedback submitted')}</span>`:`<span>${ic('list-checks','s20')}${t('Feedback {0} passed',bd(num(v.pass)+'/'+num(v.q.length)))}</span>`);
   const rt=v.np?'':`<span role="img" aria-label="${t('Rating, {0} of 5',v.rating)}">${ic('star','s20 fill star')}${bd(num(v.rating)+'/'+num(5))}</span>`;
   const ph=`<span>${ic('camera','s20')}${t(v.ph===1?'{0} photo':'{0} photos',bd(num(v.ph)))}</span>`;
   return `<li><a class="vc ${v.tone}" href="#visit=${v.id}" data-r="visit:${v.id}" data-id="${v.id}">
@@ -866,9 +908,9 @@ function galleryHtml(){
 function detailHtml(v,idx){
   const e=v.np,n=v.attn.length,tone=v.tone,FU=VS.fu[v.id],tr=!!VS.showTr[v.id];
   let head,sub='';
-  if(e){head=t('Completed, but no proof submitted');sub=t('No photos and no shop feedback were submitted.')}
-  else if(n)head=t('Needs follow-up: {0} of {1} checks need attention',n,v.q.length);
-  else{head=t('Visit completed. All checks passed');sub=t('No action needed.')}
+  if(e){head=t('Completed, but no proof submitted');sub=t('Only the check-in was done. No photos or feedback were submitted.')}
+  else if(n){head=t('Needs follow-up: {0} of {1} feedback items need attention',n,v.q.length);sub=t('{0} of {1} missions done',bd(num(v.md)),bd(num(5)))}
+  else{head=t('Visit completed. All feedback passed');sub=t('All 5 missions done. No action needed.')}
   if(FU)sub=t('Follow-up assigned to {0}, due {1}',FU.who,FU.due);
   const needs=(n||e)&&!FU;
   const cta=needs?`<button class="btn gold" data-va="fu">${ic('clipboard-check','s20')}${t('Create follow-up')}</button>`:(FU?`<button class="btn" data-va="resolve">${ic('check-x','s20')}${t('Mark resolved')}</button>`:'');
@@ -883,9 +925,13 @@ function detailHtml(v,idx){
   const hd=`<section class="vhead" aria-labelledby="vd-h"><div class="row"><span class="tile big t-${tone}">${ic(gi)}</span><div><h2 id="vd-h" tabindex="-1">${t('Visit')} ${bd(fmtD(v.date))}</h2>
    <p class="m"><span>${ic('user','s20')}${who(v)}</span><span>${ic('clock','s20')}${tmv(v.s,v.ap)}</span></p></div><span class="pill t-${tone}">${ic(SI[tone])}${t(TW[tone])}</span></div>
    <div class="say ${tone}"><div class="txt"><h3>${ic(gi)}<span>${head}</span></h3>${sub?`<p>${sub}</p>`:''}</div>${cta}</div>
-   ${e?'':`<ul class="figs">${F('list-checks',t('Checks'),bd(v.pass+'/'+v.q.length))}${F('star',t('Rating'),stars(v.rating))}${F('camera',t('Photos'),bd(num(v.ph)))}${F('timer',t('Time on site'),t('{0} min',bd(num(v.dur))))}<li><span class="ft tm-t">${timg(TN,52)}</span><div><span class="fv">${t(TN)}</span><span class="fk">${t('Tier')}</span></div></li></ul>`}</section>`;
+   ${e?'':`<ul class="figs">${F('target',t('Missions'),bd(num(v.md)+'/'+num(5)))}${F('star',t('Rating'),stars(v.rating))}${F('camera',t('Photos'),bd(num(v.ph)))}${F('timer',t('Time on site'),t('{0} min',bd(num(v.dur))))}<li><span class="ft tm-t">${timg(TN,52)}</span><div><span class="fv">${t(TN)}</span><span class="fk">${t('Tier')}</span></div></li></ul>`}</section>`;
   const ordr={bad:0,warn:1,na:2,ok:3};
-  const checks=e?'':`<section class="sec" aria-labelledby="h-a"><div class="h"><span class="tile sm t-wine">${ic('list-checks')}</span><h2 id="h-a">${t('Checks')}</h2></div><ul class="chk">${[...v.q].sort((a,b)=>ordr[a.s]-ordr[b.s]).map(x=>{
+  const mcard=`<section class="sec" aria-labelledby="h-m"><div class="h"><span class="tile sm t-wine">${ic('target')}</span><h2 id="h-m">${t('Missions')}</h2></div><p class="subt">${t('{0} of {1} done during the visit',bd(num(v.md)),bd(num(5)))}</p>
+   <div class="mcard"><div class="seg" role="img" aria-label="${t('{0} of {1} done during the visit',num(v.md),num(5))}">${v.ms.map(m=>`<i class="${m.s==='ok'?'':m.s==='bad'?'bad':'skip'}"></i>`).join('')}</div>
+   <ol class="mis">${v.ms.map((m,i)=>`<li><span class="n ${m.s}">${bd(num(i+1))}</span><span class="tile t-${m.s==='ok'?'gold':m.s}">${ic(m.i)}</span><span class="lbl"><b>${t(m.l)}</b><span>${m.proof}</span></span><span class="act">${m.ph>=0?`<button class="thumb" data-open="${m.ph}" aria-label="${t('Show photo of {0}',t(m.l))}"><img alt="" src="${photo(v.photos[m.ph])}"></button>`:''}<span class="pill t-${m.s}">${ic(MI[m.s])}${t(MW[m.s])}</span></span></li>`).join('')}</ol></div></section>`;
+  const FBH=`<div class="h"><span class="tile sm t-wine">${ic('list-checks')}</span><h2 id="h-a">${t('Feedback')}</h2></div><p class="subt">${t('Merchandiser’s assessment at the end of the visit · issues first')}</p>`;
+  const feedback=e?`<section class="sec" aria-labelledby="h-a">${FBH}<div class="empty"><span class="tile t-wine">${ic('list-checks')}</span>${t('No feedback was submitted.')}</div></section>`:`<section class="sec" aria-labelledby="h-a">${FBH}<ul class="chk">${[...v.q].sort((a,b)=>ordr[a.s]-ordr[b.s]).map(x=>{
     const p=v.photos.findIndex(p=>p.rel===x.l);
     return `<li class="${x.s}"><span class="tile t-${x.s==='ok'?'gold':x.s}">${ic(x.i)}</span><span class="lbl"><b>${t(x.l)}</b>${x.s==='na'?'':`<span>${t(x.v)}</span>`}</span>${p>=0&&x.s!=='ok'?`<button class="thumb" data-open="${p}" aria-label="${t('Show photo of {0}',t(x.l))}"><img alt="" src="${photo(v.photos[p])}"></button>`:''}<span class="pill t-${x.s}">${ic(SI[x.s])}${t(SW[x.s])}</span></li>`}).join('')}</ul></section>`;
   const PH_H=`<div class="h"><span class="tile sm t-wine">${ic('camera')}</span><h2 id="h-p">${t('Photos')}</h2></div>`;
@@ -901,8 +947,8 @@ function detailHtml(v,idx){
   const tl=(i,m,txt,c='t-gold')=>`<li><span class="tile sm ${c}">${ic(i,'s20')}</span><time>${tmv(m,v.ap)}</time><span>${txt}</span></li>`;
   const more=`<details class="more" id="vmore" ${VS.more?'open':''}><summary><span class="tile sm t-gold">${ic('clipboard-check')}</span>${t('More details')}<span class="chev">${ic('chevron-down')}</span></summary><div class="mbody">
    <ul class="vrows">${row('user',t('Completed by'),who(v))}${row('log-in',t('Started'),tmv(v.s,v.ap))}${row('log-out',t('Completed'),tmv(v.e,v.ap))}${row('timer',t('Duration'),t('{0} min',bd(num(v.dur))))}${row('clipboard-check',t('Task'),t('Pre Registration'))}</ul>
-   <h3>${t('Timeline')}</h3><ol class="tl">${tl('log-in',v.s,t('Arrived, started Pre Registration'))}${e?'':tl('camera',addMin(v.s,1),t('Photo uploaded'))+tl('message-square',v.e,t('Shop feedback submitted'))}${tl('circle-check',v.e,t('Visit completed')+' · '+t('{0} min',bd(num(v.dur))),'t-ok')}</ol></div></details>`;
-  return top+hd+checks+ev+cm+more;
+   <h3>${t('Timeline')}</h3><ol class="tl">${tl('log-in',v.s,t('Arrived, started Pre Registration'))}${e?'':tl('camera',addMin(v.s,1),t('Photo uploaded'))}${tl('target',addMin(v.s,Math.max(v.dur-2,1)),t('Missions completed')+' · '+t('{0} of {1} done',bd(num(v.md)),bd(num(5))))}${e?'':tl('list-checks',addMin(v.s,Math.max(v.dur-1,1)),t('Feedback submitted'))}${tl('circle-check',v.e,t('Visit completed')+' · '+t('{0} min',bd(num(v.dur))),'t-ok')}</ol></div></details>`;
+  return top+hd+mcard+ev+feedback+cm+more;
 }
 const curVisit=()=>VISITS.findIndex(v=>v.id===VS.id);
 function paintDetail(){const i=curVisit();vpanel().innerHTML=detailHtml(enrich(VISITS[i]),i)}
@@ -1049,7 +1095,7 @@ function openFu(){
   fuf.innerHTML=`<h2 id="fu-h"><span class="tile sm t-gold">${ic('clipboard-check')}</span>${t('Create follow-up')}</h2>
    <div class="field"><label for="fu-w">${t('Assign to')}</label><select id="fu-w"><option>${t('Area team')}</option><option>${t('Merchandiser (revisit)')}</option><option>${t('Supplier rep')}</option></select></div>
    <div class="field"><label for="fu-d">${t('Due')}</label><select id="fu-d"><option>${t('Tomorrow')}</option><option ${n?'selected':''}>${t('In 3 days')}</option><option>${t('Next week')}</option></select></div>
-   <div class="field"><label for="fu-n">${t('Note')}</label><textarea id="fu-n">${n?t('Fix low stock and the missing second poster, then revisit.'):''}</textarea></div>
+   <div class="field"><label for="fu-n">${t('Note')}</label><textarea id="fu-n">${n?t('Put up the missing poster, finish the stock count, fix low stock, then revisit.'):''}</textarea></div>
    <div class="actions"><button class="btn" type="button" id="fu-c">${t('Cancel')}</button><button class="btn gold" type="submit">${ic('clipboard-check','s20')}${t('Create follow-up')}</button></div>`;
   fu.showModal();document.getElementById('fu-w').focus();
   document.getElementById('fu-c').onclick=()=>fu.close();
