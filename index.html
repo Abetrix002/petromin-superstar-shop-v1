@@ -661,7 +661,7 @@ function hero(){
     <div class="pills"><span class="hpill act">${ic('circle-check','s20')}${t('Active')}</span><span class="hpill star">${ic('star','s20')}${t('Super Stars partner')}</span></div>
     <h1 id="shop-h" class="ar" lang="ar">${SHOP.name}</h1>
     <p class="meta"><span>${ic('hash','s20')}<bdi>${SHOP.code}</bdi></span><span>${ic('map-pin','s20')}${t('Jeddah, As Safa Dist.')}</span><span>${ic('route','s20')}${t('Zone 2 - North Jeddah')}</span><span>${ic('calendar','s20')}${t('Member since {0}',t('27 Sep 2026'))}</span></p>
-    <div class="ownrow"><div class="owner">${own}<div class="lv"><span>${t('Shop owner')}</span><b><bdi class="ar" dir="rtl" lang="ar">${SHOP.owner}</bdi></b></div></div>${phone}</div>
+    <div class="ownrow"><div class="owner">${own}<div class="lv"><span>${t('Shop owner')}</span><b><bdi class="ar" dir="rtl" lang="ar">${SHOP.owner}</bdi></b></div></div><div class="owner"><span class="av sal" aria-hidden="true">${ini(SHOP.person)}</span><div class="lv"><span>${t('Salesperson')}</span><b><bdi>${SHOP.person}</bdi></b></div></div>${phone}</div>
   </div>${shopTile()}</div>
   <ul class="stats" id="stats" aria-label="${t('Shop at a glance')}"></ul></section>`;
 }
@@ -702,16 +702,14 @@ function mapSvg(){return `<svg class="bg" viewBox="0 0 600 200" preserveAspectRa
 function locCard(){
   return `<section class="card" aria-labelledby="l-h"><div class="h"><span class="tile sm t-wine">${ic('map-pin')}</span><h2 id="l-h">${t('Location')}</h2></div>
   <div class="map" role="img" aria-label="${t('Map preview (placeholder)')}">${mapSvg()}<span class="pin">${ic('map-pin')}</span><span class="tag">${t('Map preview (placeholder)')}</span></div>
-  <ul class="rows">${row('map',t('Region'),t('Western'))}${row('building-2',t('City'),t('Jeddah'))}${row('map-pinned',t('District'),t('As Safa Dist.'))}
-  <li><span class="tile sm t-na">${ic('route')}</span><div class="lv"><span>${t('Zone')}</span><div class="zone-row"><b>${t('Zone 2 - North Jeddah')}</b><button class="btn text" data-act="zone" style="min-height:44px">${t('Change zone')}</button></div></div></li>
-  ${row('navigation',t('Coordinates'),`<bdi dir="ltr">${SHOP.coords}</bdi>`)}</ul>
-  <div class="loc-act"><button class="btn" data-act="map">${ic('navigation','s20')}${t('Go to location')}</button></div></section>`;
+  <ul class="rows">${row('map-pin',t('Address'),`<bdi>${SHOP.addrEn}</bdi> <bdi class="ar" dir="rtl" lang="ar">${SHOP.addrAr}</bdi>`)}${row('navigation',t('Coordinates'),`<bdi dir="ltr">${SHOP.coords}</bdi>`)}</ul>
+  <div class="loc-act"><button class="btn" data-act="map">${ic('navigation','s20')}${t('Go to location')}</button><button class="btn" data-act="zone">${ic('route','s20')}${t('Change zone')}</button></div></section>`;
 }
 function view(){
   if(STATE==='loading')return `<div class="top"><span class="back">${ic('arrow-left','flip')}</span></div><div class="skel" style="height:360px" aria-hidden="true"></div><p class="loadmsg" role="status">${ic('refresh-cw','s20')}${t('Loading shop details…')}</p><div class="cards" aria-hidden="true"><div class="skel" style="height:300px"></div><div class="skel" style="height:300px"></div></div>`;
   const back=`<div class="top"><a class="back" href="#" aria-label="${t('Back to shops')}">${ic('arrow-left','flip')}<span>${t('Back to shops')}</span></a></div>`;
   if(STATE==='error')return back+`<div class="err" role="alert"><span class="tile t-bad">${ic('triangle-alert')}</span><strong>${t('Couldn’t load this shop')}</strong><p>${t('Check your connection and try again.')}</p><button class="btn gold" data-act="retry">${ic('refresh-cw','s20')}${t('Try again')}</button></div>`;
-  return ptitle()+hero()+tabs()+`<div class="tp" id="tp-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="cards"><div class="col">${tierCard()}${locCard()}</div><div class="col">${peopleCard()}${contactCard()}${detailsCard()}</div></div></div><div class="tp" id="tp-visits" role="tabpanel" aria-labelledby="tab-visits" hidden></div>`;
+  return ptitle()+hero()+tabs()+`<div class="tp" id="tp-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="cards"><div class="col">${tierCard()}</div><div class="col">${locCard()}</div></div></div><div class="tp" id="tp-visits" role="tabpanel" aria-labelledby="tab-visits" hidden></div>`;
 }
 document.getElementById('root').innerHTML=view();
 document.getElementById('brand').textContent=t('Super Stars');
