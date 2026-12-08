@@ -54,29 +54,102 @@ bdi{unicode-bidi:isolate}
 .back{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);text-decoration:none;min-height:44px}
 .back:hover{color:var(--ink)}
 
-/* hero: flat wine-dark, crest outline watermark in a solid colour (no opacity) */
-.hero{position:relative;overflow:hidden;background:var(--wine-dark);color:#fff;border-radius:24px;padding:24px 32px;border:1px solid #4a1119}
-.hero::before{content:"";position:absolute;inset-inline-end:-40px;top:-48px;width:300px;height:340px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 38'><path d='M17 1l14 4v13c0 9-6 15-14 19C9 33 3 27 3 18V5z' fill='none' stroke='%2343121a' stroke-width='1.5'/><path d='M17 9l2.4 4.9 5.4.8-3.9 3.8.9 5.4L17 21.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z' fill='%2343121a'/></svg>") center/contain no-repeat;pointer-events:none}
-[dir=rtl] .hero::before{transform:scaleX(-1)}
-.hero>*{position:relative}
-.hhead{display:flex;align-items:center;gap:24px}
-.embw{position:relative;width:90px;height:90px;flex:none}
-.embw img{display:block;width:100%;height:100%}
-.tm{display:block;flex:none}
-.facts .ft.tm-t{background:none;width:40px;height:40px;border-radius:0}
-.embw svg.sh{position:absolute;inset:0;width:100%;height:100%}
-.embw .sh path{fill:#1d0609;stroke:var(--gold);stroke-width:1.6}
-.embw .glyph{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:6px}
-.embw .glyph .i{width:44px;height:44px;stroke-width:2}
-.hmain{flex:1;min-width:0}
-.hero h1{font-size:30px;padding-inline-end:120px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
-.meta{margin-top:6px;color:#f1dede;display:flex;flex-wrap:wrap;gap:4px 20px}
+/* ===== Round 5: page title row, flat wine banner, modern stat bar ===== */
+.ptitle{display:flex;align-items:center;gap:12px;padding:12px 0 16px}
+.ptt{font-size:28px;font-weight:600;line-height:1.2}
+.pact{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.pb{min-height:44px;padding:0 18px;border-radius:999px}
+.hero{background:var(--wine-dark);color:#fff;border-radius:24px;padding:28px;border:1px solid #4a1119;display:grid;gap:24px}
+.htop{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:stretch}
+.hmain{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.hpill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 10px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid transparent}
+.hpill.act{background:var(--ok-t);color:var(--ok)}
+.hpill.star{background:#3b0d14;border-color:#7a2a37;color:var(--gold)}
+.hpill.star .i{fill:currentColor}
+.hero h1{font-size:32px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.meta{color:#f1dede;display:flex;flex-wrap:wrap;gap:6px 24px}
 .meta span{display:inline-flex;gap:8px;align-items:center}
-.badges{position:absolute;top:0;inset-inline-end:0;display:flex;flex-wrap:wrap;gap:8px}
-.badge{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;font-weight:600;border:1px solid transparent}
-.badge .i{width:20px;height:20px}
-.b-active{background:var(--ok-t);color:var(--ok)}
-.acts{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px}
+.meta .i{color:var(--gold)}
+.ownrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto;padding-top:6px}
+.owner{display:flex;gap:12px;align-items:center}
+.owner .av{border-color:#5c1a25}
+.owner .lv{display:grid}
+.owner .lv span{color:#d9c3c6;font-size:14px;line-height:1.4}
+.owner .lv b{font-weight:600;line-height:1.4}
+.phchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px dashed #a98e92;background:transparent;color:#f1dede;cursor:pointer}
+.phchip .i{color:var(--gold)}
+.phchip:hover{background:#3b0d14;border-color:var(--gold)}
+.phchip.has{border:1px solid #5c1a25;background:#3b0d14;color:#fff}
+.shopph{flex:none;width:100%;min-height:200px;border-radius:18px;overflow:hidden;border:1px solid #5c1a25;padding:0;background:#3b0d14;cursor:pointer;display:block;position:relative;color:#fff}
+.shopph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shopph:hover{border-color:var(--gold)}
+.shopph .lab{position:absolute;inset-block-end:12px;inset-inline-start:12px;display:inline-flex;gap:8px;align-items:center;min-height:36px;padding:0 12px 0 8px;border-radius:999px;background:var(--wine-dark);border:1px solid #5c1a25;color:#fff;font-weight:600;font-size:14px}
+.shopph .lab .i{color:var(--gold)}
+.shopph.empty{border:2px dashed #a98e92;background:transparent;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;font-size:14px;line-height:1.25;padding:8px;color:#f1dede;font-family:inherit}
+.shopph.empty .i{color:var(--gold)}
+.shopph.empty:hover{background:#3b0d14}
+/* stat bar: one unified surface, 1px dividers (grid gap over a border-coloured base), no boxed cards */
+.stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#5c1a25;border:1px solid #5c1a25;border-radius:20px;overflow:hidden}
+.stat{display:flex;background:#3b0d14;min-width:0}
+.sc{position:relative;width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) 20px;grid-template-areas:"ic k ch" "v v v" "ss ss ss" "mi mi mi";column-gap:10px;row-gap:8px;align-content:start;align-items:center;padding:18px 16px;color:#fff;text-decoration:none}
+a.sc:hover{background:#4a1119}
+a.sc:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:0}
+.sic{grid-area:ic;width:36px;height:36px;border-radius:12px;background:var(--wine-dark);border:1px solid #5c1a25;color:var(--gold);display:grid;place-items:center}
+.sk{grid-area:k;color:#d9c3c6;font-size:15px;font-weight:500;line-height:1.3}
+.sch{grid-area:ch;color:#a98e92;display:grid;place-items:center}
+a.sc:hover .sch{color:var(--gold)}
+.sv{grid-area:v;margin-top:6px;min-height:44px;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;min-width:0}
+.sv small{font-size:16px;font-weight:500;color:#d9c3c6}
+.sv .ring{margin-inline-start:auto;flex:none}
+.sv.tn{color:var(--gold)}
+.ss{grid-area:ss;color:#d9c3c6;font-size:14px;line-height:1.4}
+.ss.fl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.ss .pill{min-height:32px;font-size:14px}
+.ss .nm{color:#fff;font-weight:600}
+.sm{grid-area:mi;display:flex;align-items:center;min-height:22px}
+.tb{display:block;width:100%;height:8px;border-radius:999px;background:var(--wine-dark);border:1px solid #8f6a72;overflow:hidden}
+.tb i{display:block;height:100%;background:var(--gold);border-radius:999px}
+.dots{display:inline-flex;gap:6px;align-items:center}
+.dots i{display:block;width:14px;height:14px;border-radius:50%;background:#4cc38a}
+.dots i.warn{background:var(--gold)}.dots i.bad{background:#ff7a8a}.dots i.na{background:none;border:2px solid #b9aaaa}
+.pst{display:inline-flex;gap:2px}
+.ps{position:relative;width:22px;height:22px;display:block}
+.ps .i{width:22px;height:22px;stroke:#8f6a72;stroke-width:1.75}
+.ps .pf{position:absolute;inset-block:0;inset-inline-start:0;overflow:hidden}
+.ps .pf .i{fill:var(--gold);stroke:var(--gold)}
+.ring{width:44px;height:44px;display:block}
+.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:#8f6a72}.ring .ar{stroke:var(--gold);stroke-linecap:round}
+#lt-sec{scroll-margin-top:16px}
+@media (max-width:1100px){
+  .stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .stat{grid-column:span 2}.stat:nth-child(n+4){grid-column:span 3}
+}
+@media (max-width:820px){
+  .hero{padding:24px}
+  .htop{grid-template-columns:minmax(0,1fr) 220px;gap:24px}
+  .shopph{min-height:160px}
+  .hero h1{font-size:28px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat,.stat:nth-child(n+4){grid-column:auto}.stat:last-child{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .ptt{font-size:22px}
+  .pb{width:44px;padding:0}.pb .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hero{padding:20px;border-radius:20px;gap:20px}
+  .hero h1{font-size:24px}
+  .htop{grid-template-columns:minmax(0,1fr);gap:20px}
+  .shopph{min-height:0;height:180px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat:last-child{grid-column:auto}
+  .sc{grid-template-columns:36px minmax(0,1fr) auto 20px;grid-template-areas:"ic k v ch" "ic ss v ch" "mi mi mi mi";row-gap:6px;padding:14px 16px}
+  .sv{margin-top:0;font-size:24px;justify-self:end;align-self:center}
+  .sv .ring{width:40px;height:40px}
+  .sk{align-self:end}.ss{align-self:start}
+  .sm{padding-top:4px}
+}
+.tm{display:block;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
 .btn:hover{background:#f6eeee}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1200}
@@ -85,22 +158,8 @@ bdi{unicode-bidi:isolate}
 .btn.ghost:hover{background:#3b0d14}
 .btn.text{border:0;background:none;padding:0 8px;min-height:44px;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
 .btn.text:hover{background:none;color:#5c0b18}
-.facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-.facts li{background:#3b0d14;border:1px solid #5c1a25;border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center}
-.facts .ft{width:40px;height:40px;flex:none;border-radius:14px;display:grid;place-items:center;background:#2b080d;border:1px solid #5c1a25;color:var(--gold)}
-.facts dd{font-size:17px;font-weight:600;line-height:1.25}
-.facts dt{color:#f1dede}
-.facts div{display:grid;gap:2px}
 
 /* round 4: shop photo tile (banner) + People card avatars */
-.shopph{flex:none;width:112px;height:112px;border-radius:20px;overflow:hidden;border:1px solid #5c1a25;padding:0;background:#3b0d14;cursor:pointer;display:block;position:relative;color:#fff}
-.shopph img{width:100%;height:100%;object-fit:cover;display:block}
-.shopph:hover{border-color:var(--gold)}
-.shopph .cam{position:absolute;inset-block-end:6px;inset-inline-end:6px;width:32px;height:32px;border-radius:10px;background:#2b080d;border:1px solid #5c1a25;color:var(--gold);display:grid;place-items:center}
-.shopph .cam .i{width:20px;height:20px}
-.shopph.empty{border:2px dashed #a98e92;background:transparent;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;font-size:14px;line-height:1.25;padding:8px;color:#f1dede;font-family:inherit}
-.shopph.empty .i{color:var(--gold)}
-.shopph.empty:hover{background:#3b0d14}
 .btn[hidden]{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:16px;line-height:1;overflow:hidden;border:1px solid var(--line)}
@@ -169,27 +228,13 @@ bdi{unicode-bidi:isolate}
   .cards{grid-template-columns:1fr}
 }
 @media (max-width:820px){
-  .shopph{width:96px;height:96px}
   .appbar-in{padding:12px 16px}.wrap{padding:0 16px 120px}
-  .hero{padding:24px}
-  .facts{grid-template-columns:repeat(2,1fr)}
   .ladder{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:520px){
   :root{--t-title:26px;--t-head:18px}
-  .hero h1{font-size:24px;padding-inline-end:100px}
   .appbar nav{display:none}
   .back span{display:none}
-  .hero{padding:20px;border-radius:20px}
-  .hhead{gap:16px;align-items:flex-start}
-  .shopph{width:76px;height:76px;border-radius:16px}
-  .hero h1{padding-inline-end:0}.badges{position:static;margin-top:10px}
-  .shopph .cam{inset-block-end:4px;inset-inline-end:4px;width:28px;height:28px;border-radius:8px}
-  .shopph.empty{padding:0}.shopph.empty .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .embw{width:64px;height:64px}
-  .acts{gap:8px}
-  .acts .btn{flex:1 1 auto;padding-inline:12px}
-  .acts .btn:first-child{flex:1 1 100%}
   .card{padding:20px;border-radius:20px}
   .tierhead{align-items:flex-start;gap:16px}
   .tierhead .tm{width:64px;height:64px}
@@ -576,6 +621,9 @@ const AR={
 };
 Object.assign(AR,{'People':'الأشخاص','Owner':'المالك','Merchandiser':'المندوب','Salesperson':'مندوب المبيعات','Add shop photo':'إضافة صورة المتجر','Shop photo':'صورة المتجر','View shop photo':'عرض صورة المتجر','Shop photo (illustrative)':'صورة المتجر (توضيحية)',
 'Front of the car wash with drive-through bays and a sign':'واجهة المغسلة مع مسارات الغسيل واللافتة','Owner photo (illustration)':'صورة المالك (رسم توضيحي)','Shop photo:':'صورة المتجر:','Owner photo:':'صورة المالك:','Has photo':'يوجد صورة','Would open the photo picker (mock)':'سيفتح اختيار الصورة (تجريبي)'});
+Object.assign(AR,{'Export':'تصدير','Storefront':'واجهة المتجر','Shop profile':'ملف المتجر','Edit shop':'تعديل المتجر','Shop owner':'مالك المتجر','No phone on file':'لا يوجد رقم هاتف','Super Stars partner':'شريك سوبر ستارز','Jeddah, As Safa Dist.':'جدة، حي الصفا','Member since {0}':'عضو منذ {0}',
+'Shop at a glance':'ملخص المتجر','Shop rating':'تقييم المتجر','from {0} rated visits':'من {0} زيارات مقيَّمة','from {0} rated visit':'من زيارة مقيَّمة واحدة','No ratings yet':'لا توجد تقييمات بعد','Since {0}':'منذ {0}','{0} of {1} visits passed':'{0} من {1} زيارات ناجحة','No visits to measure':'لا توجد زيارات للقياس',
+'Result of each visit, oldest first':'نتيجة كل زيارة، من الأقدم','Would open the shop editor (mock)':'سيفتح تعديل المتجر (تجريبي)','More actions (mock)':'المزيد من الإجراءات (تجريبي)'});
 const t=(k,...a)=>{let s=(LANG==='ar'&&AR[k])||k;a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
 const ic=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const TIERS={
@@ -597,30 +645,25 @@ function toast(m){const e=document.getElementById('toast');e.innerHTML=ic('circl
 
 function shopTile(){
   if(SHOPPH==='none')return `<button class="shopph empty" data-act="addshop" aria-label="${t('Add shop photo')}">${ic('camera')}<span class="lbl">${t('Add shop photo')}</span></button>`;
-  return `<button class="shopph" data-shopph aria-label="${t('View shop photo')}" aria-haspopup="dialog"><img src="${SHOPIMG.src}" alt="${t(SHOPIMG.alt)}" width="112" height="112"></button>`;
+  return `<button class="shopph" data-shopph aria-label="${t('View shop photo')}" aria-haspopup="dialog"><img src="${SHOPIMG.src}" alt="${t(SHOPIMG.alt)}" width="300" height="200"><span class="lab">${ic('camera','s20')}${t('Storefront')}</span></button>`;
+}
+function ptitle(){
+  return `<div class="ptitle"><a class="ib" href="#" aria-label="${t('Back to shops')}">${ic('arrow-left','flip')}</a><p class="ptt">${t('Shop profile')}</p>
+  <div class="pact"><button class="btn pb" data-act="export" aria-label="${t('Export')}">${ic('download','s20')}<span class="tx">${t('Export')}</span></button><button class="btn pb" data-act="edit" aria-label="${t('Edit shop')}">${ic('pencil','s20')}<span class="tx">${t('Edit shop')}</span></button><button class="ib" data-act="more" aria-label="${t('More actions')}">${ic('ellipsis')}</button></div></div>`;
 }
 function hero(){
-  let callBtn;
-  if(PHONE==='has')callBtn=`<button class="btn gold" data-act="call">${ic('phone','s20')}${t('Call shop')}</button>`;
-  else callBtn=`<button class="btn ghost" data-act="phone">${ic('plus','s20')}${t('Add phone number')}</button>`;
+  const own=OWNPH==='has'?`<span class="av own"><img src="photos/owner-illustration.svg" alt="${t('Owner photo (illustration)')}" width="48" height="48"></span>`
+    :`<span class="av own ar" lang="ar" aria-hidden="true">${ini(SHOP.owner)}</span>`;
+  const phone=PHONE==='has'?`<button class="phchip has" data-act="call" aria-label="${t('Call shop')}">${ic('phone','s20')}<bdi dir="ltr">+966 50 123 4567</bdi></button>`
+    :`<button class="phchip" data-act="phone" aria-label="${t('No phone on file')}. ${t('Add phone number')}">${ic('phone','s20')}${t('No phone on file')}</button>`;
   return `<section class="hero" aria-labelledby="shop-h">
-  <div class="hhead">
-    ${shopTile()}
-    <div class="hmain">
-      <h1 id="shop-h" class="ar" lang="ar">${SHOP.name}</h1>
-      <p class="meta"><span>${ic('hash','s20')}${t('Shop code {0}',`<bdi>${SHOP.code}</bdi>`)}</span><span>${ic('map-pin','s20')}${t('Jeddah')}</span></p>
-      <div class="badges">
-        <span class="badge b-active">${ic('circle-check')}${t('Active')}</span>
-      </div>
-    </div>
-  </div>
-  <div class="acts">${callBtn}<button class="btn ghost" data-act="map">${ic('navigation','s20')}${t('Go to location')}</button><button class="btn ghost" data-act="zone">${ic('pencil','s20')}${t('Change zone')}</button></div>
-  <ul class="facts" aria-label="${t('Overview')}">
-    <li><span class="ft tm-t">${timg(TN,40)}</span><div><dd>${t(TN)}</dd><dt>${t('Tier')}</dt></div></li>
-    <li><span class="ft">${ic('map')}</span><div><dd>${t('Zone 2 - North Jeddah')}</dd><dt>${t('Zone')}</dt></div></li>
-    <li><span class="ft">${ic('map-pinned')}</span><div><dd>${t('As Safa Dist.')}</dd><dt>${t('District')}</dt></div></li>
-    <li><span class="ft">${ic('calendar')}</span><div><dd>${t('27 Sep 2026')}</dd><dt>${t('Onboarded')}</dt></div></li>
-  </ul></section>`;
+  <div class="htop"><div class="hmain">
+    <div class="pills"><span class="hpill act">${ic('circle-check','s20')}${t('Active')}</span><span class="hpill star">${ic('star','s20')}${t('Super Stars partner')}</span></div>
+    <h1 id="shop-h" class="ar" lang="ar">${SHOP.name}</h1>
+    <p class="meta"><span>${ic('hash','s20')}<bdi>${SHOP.code}</bdi></span><span>${ic('map-pin','s20')}${t('Jeddah, As Safa Dist.')}</span><span>${ic('route','s20')}${t('Zone 2 - North Jeddah')}</span><span>${ic('calendar','s20')}${t('Member since {0}',t('27 Sep 2026'))}</span></p>
+    <div class="ownrow"><div class="owner">${own}<div class="lv"><span>${t('Shop owner')}</span><b><bdi class="ar" dir="rtl" lang="ar">${SHOP.owner}</bdi></b></div></div>${phone}</div>
+  </div>${shopTile()}</div>
+  <ul class="stats" id="stats" aria-label="${t('Shop at a glance')}"></ul></section>`;
 }
 const tabs=()=>`<div class="tabs" id="tablist" role="tablist" aria-label="${t('Shop')}"><button class="tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="tp-overview" aria-selected="true">${ic('store','s20')}${t('Overview')}</button><button class="tab" role="tab" id="tab-visits" data-tab="visits" aria-controls="tp-visits" aria-selected="false" tabindex="-1">${ic('clipboard-check','s20')}${t('Visits')}</button></div>`;
 
@@ -633,7 +676,7 @@ function tierCard(){
    :`<div class="prog"><div class="prog-top"><b>${t('Top tier reached')}</b><span>${t('{0} points',num(T.pts))}</span></div><div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="${t('Top tier reached')}"><i style="width:100%;background:${T.bar}"></i></div><p style="margin-top:8px;color:var(--ink-2)">${t('Highest tier. Keep visits and checks on track to stay here.')}</p></div>`;
   const ladder=ORDER.map((n,i)=>{const L=TIERS[n];const st=i<idx?'Reached':i===idx?'Current':'Locked';
     return `<li class="${i<idx?'done':''}" ${i===idx?'aria-current="step"':''}>${timg(n,56)}<b>${t(n)}</b><span class="s">${t(st)}</span></li>`}).join('');
-  return `<section class="card" aria-labelledby="lt-h"><div class="h"><span class="tile sm t-wine">${ic('medal')}</span><h2 id="lt-h">${t('Loyalty and tier')}</h2></div>
+  return `<section class="card" id="lt-sec" aria-labelledby="lt-h"><div class="h"><span class="tile sm t-wine">${ic('medal')}</span><h2 id="lt-h" tabindex="-1">${t('Loyalty and tier')}</h2></div>
   <div class="tierhead">${timg(TN,80)}<div><h3>${t('{0} tier',t(TN))}</h3><p>${t('{0} points',num(T.pts))}</p></div></div>
   ${prog}<ol class="ladder" aria-label="${t('Tier')}">${ladder}</ol></section>`;
 }
@@ -668,13 +711,13 @@ function view(){
   if(STATE==='loading')return `<div class="top"><span class="back">${ic('arrow-left','flip')}</span></div><div class="skel" style="height:360px" aria-hidden="true"></div><p class="loadmsg" role="status">${ic('refresh-cw','s20')}${t('Loading shop details…')}</p><div class="cards" aria-hidden="true"><div class="skel" style="height:300px"></div><div class="skel" style="height:300px"></div></div>`;
   const back=`<div class="top"><a class="back" href="#" aria-label="${t('Back to shops')}">${ic('arrow-left','flip')}<span>${t('Back to shops')}</span></a></div>`;
   if(STATE==='error')return back+`<div class="err" role="alert"><span class="tile t-bad">${ic('triangle-alert')}</span><strong>${t('Couldn’t load this shop')}</strong><p>${t('Check your connection and try again.')}</p><button class="btn gold" data-act="retry">${ic('refresh-cw','s20')}${t('Try again')}</button></div>`;
-  return back+hero()+tabs()+`<div class="tp" id="tp-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="cards"><div class="col">${tierCard()}${locCard()}</div><div class="col">${peopleCard()}${contactCard()}${detailsCard()}</div></div></div><div class="tp" id="tp-visits" role="tabpanel" aria-labelledby="tab-visits" hidden></div>`;
+  return ptitle()+hero()+tabs()+`<div class="tp" id="tp-overview" role="tabpanel" aria-labelledby="tab-overview"><div class="cards"><div class="col">${tierCard()}${locCard()}</div><div class="col">${peopleCard()}${contactCard()}${detailsCard()}</div></div></div><div class="tp" id="tp-visits" role="tabpanel" aria-labelledby="tab-visits" hidden></div>`;
 }
 document.getElementById('root').innerHTML=view();
 document.getElementById('brand').textContent=t('Super Stars');
 document.getElementById('nav').innerHTML=['Routes','Visits','Shops','Reports'].map(n=>`<a href="${n==='Visits'?'#visits':'#'}" ${n==='Visits'?'data-r="visits"':''} ${n==='Shops'?'aria-current="page"':''}>${t(n)}</a>`).join('');
 document.title=t('Overview')+' · '+t('Super Stars');
-const MSG={addshop:'Would open the photo picker (mock)',call:'Would start a call (mock)',map:'Would open the map (mock)',zone:'Would open the zone picker (mock)',phone:'Would open the phone editor (mock)'};
+const MSG={export:'Export started (mock)',edit:'Would open the shop editor (mock)',more:'More actions (mock)',addshop:'Would open the photo picker (mock)',call:'Would start a call (mock)',map:'Would open the map (mock)',zone:'Would open the zone picker (mock)',phone:'Would open the phone editor (mock)'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='retry'){const u=new URL(location);u.searchParams.delete('state');location.href=u;return}toast(t(MSG[a.dataset.act]))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-shopph]');if(b)openLb(0,b,[SHOPIMG])});
 /* dev panel: demo tool, outside the product layout */
@@ -915,6 +958,44 @@ function go(r,o={}){
   if(r.startsWith('visit:'))VS.id0=r.slice(6);else if(r==='photos')VS.id0='photos';
   apply(r,o);
 }
+/* ---- Round 5: banner stat bar (reads the same mock visits as the Visits tab) ----
+   Shop rating rule: mean of the visit ratings, counting only RATED visits. A visit with no proof
+   (rating 0, no shop feedback submitted) has no score, so it is excluded, not counted as 0.
+   Mock data: 2,5,3,4,5,4 = 23 / 6 = 3.83 -> 3.8 of 5 from 6 rated visits. */
+const fmtS=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString(LANG==='ar'?'ar-SA-u-ca-gregory-nu-arab':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const num1=n=>n.toLocaleString(LANG==='ar'?'ar-SA-u-nu-arab':'en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pstars=a=>`<span class="pst" role="img" aria-label="${t('Rating, {0} of 5',bd(num1(a)))}">${[0,1,2,3,4].map(i=>{const f=Math.max(0,Math.min(1,a-i));return `<span class="ps">${ic('star','off')}${f>0?`<span class="pf" style="width:${Math.round(f*100)}%">${ic('star','fill')}</span>`:''}</span>`}).join('')}</span>`;
+function statsHtml(){
+  const E=VISITS.map(enrich),T=TIERS[TN],n=E.length;
+  const rated=E.filter(v=>!v.np&&v.rating>0),avg=rated.length?rated.reduce((s,v)=>s+v.rating,0)/rated.length:0;
+  const passN=E.filter(v=>v.tone==='ok').length,rate=n?Math.round(passN/n*100):0,last=E[0],first=E[n-1];
+  const C=(cls,icn,label,link,vals)=>{
+    const inner=`<span class="sic">${ic(icn,'s20')}</span><span class="sk">${label}</span>${vals}${link?`<span class="sch">${ic('chevron-right','flip s20')}</span>`:''}`;
+    return `<li class="stat">${link?`<a class="sc ${cls}" href="${link.h}" data-r="${link.r}" data-nofrom ${link.x||''}>${inner}</a>`:`<div class="sc ${cls}">${inner}</div>`}</li>`};
+  const none='<bdi>—</bdi>';
+  /* tier */
+  const pct=T.next?Math.round((T.pts-T.min)/(T.nextAt-T.min)*100):100,pl=T.next?t('Progress to {0}',t(T.next)):t('Top tier reached');
+  const tier=C('c-tier','medal',t('Tier'),{h:'#overview',r:'overview',x:'data-loyalty'},
+    `<span class="sv tn">${timg(TN,40)}<span>${t(TN)}</span></span><span class="ss">${T.next?t('{0} of {1} points',bd(num(T.pts)),bd(num(T.nextAt))):t('{0} points',bd(num(T.pts)))}</span><span class="sm"><span class="tb" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${pl}"><i style="width:${pct}%"></i></span></span>`);
+  /* rating */
+  const rating=C('c-rate','star',t('Shop rating'),n?{h:'#visits',r:'visits'}:null,
+    `<span class="sv">${rated.length?`<bdi>${num1(Math.round(avg*10)/10)}</bdi><small>/ <bdi>${num(5)}</bdi></small>`:none}</span><span class="ss">${rated.length?t(rated.length===1?'from {0} rated visit':'from {0} rated visits',bd(num(rated.length))):t('No ratings yet')}</span><span class="sm">${pstars(Math.round(avg*10)/10)}</span>`);
+  /* visits */
+  const cnt={};E.forEach(v=>cnt[v.tone]=(cnt[v.tone]||0)+1);
+  const dl=['ok','warn','bad','na'].filter(k=>cnt[k]).map(k=>bd(num(cnt[k]))+' '+t(TW[k])).join(', ');
+  const visits=C('c-vis','clipboard-check',t('Visits'),{h:'#visits',r:'visits'},
+    `<span class="sv"><bdi>${num(n)}</bdi></span><span class="ss">${n?t('Since {0}',bd(fmtS(first.date))):t('No visits yet')}</span>${n?`<span class="sm"><span class="dots" role="img" aria-label="${t('Result of each visit, oldest first')}: ${dl}">${[...E].slice(0,7).reverse().map(v=>`<i class="${v.tone}" title="${fmtD(v.date)} · ${t(TW[v.tone])}"></i>`).join('')}</span></span>`:''}`);
+  /* pass rate */
+  const ring=`<svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="tr" cx="26" cy="26" r="21"/>${n&&rate?`<circle class="ar" cx="26" cy="26" r="21" pathLength="100" stroke-dasharray="${rate} ${100-rate}" transform="rotate(-90 26 26)"/>`:''}</svg>`;
+  const pass=C('c-pass','shield-check',t('Pass rate'),n?{h:'#visits',r:'visits'}:null,
+    `<span class="sv">${n?`<bdi>${num(rate)}%</bdi>`:none}${ring}</span><span class="ss">${n?t('{0} of {1} visits passed',bd(num(passN)),bd(num(n))):t('No visits to measure')}</span>`);
+  /* last visit */
+  const lv=last?C('c-last','calendar',t('Last visit'),{h:'#visit='+last.id,r:'visit:'+last.id},
+    `<span class="sv"><bdi>${fmtS(last.date)}</bdi></span><span class="ss fl"><span class="pill t-${last.tone}">${ic(SI[last.tone],'s20')}${t(TW[last.tone])}</span><span class="nm">${bd(who(last).split(' ')[0])}</span></span>`)
+   :C('c-last','calendar',t('Last visit'),null,`<span class="sv">${none}</span><span class="ss">${t('No visits yet')}</span>`);
+  return tier+rating+visits+pass+lv;
+}
+{const m=document.getElementById('stats');if(m)m.innerHTML=statsHtml()}
 if(STATE==='ready'){
   history.scrollRestoration='manual';
   const tl=tabsEl();
@@ -928,7 +1009,8 @@ if(STATE==='ready'){
     if(e.target.closest('a[href="#"]'))e.preventDefault();const a=e.target.closest('a[data-r]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
     e.preventDefault();
     if(a.hasAttribute('data-back')&&history.state&&history.state.from==='list'){VS.refocus=true;history.back();return}
-    go(a.dataset.r,{focus:a.closest('#nav')?false:true,from:(a.dataset.r.startsWith('visit:')||a.dataset.r==='photos')?'list':null});
+    go(a.dataset.r,{focus:a.closest('#nav')?false:true,from:(a.hasAttribute('data-nofrom')?null:(a.dataset.r.startsWith('visit:')||a.dataset.r==='photos')?'list':null)});
+    if(a.closest('#stats')){requestAnimationFrame(()=>{if(a.hasAttribute('data-loyalty')){const c=document.getElementById('lt-sec');c.scrollIntoView({block:'start'});document.getElementById('lt-h').focus({preventScroll:true})}else tabsEl().scrollIntoView({block:'start'})})}
   });
   window.addEventListener('popstate',()=>{const f=VS.refocus;VS.refocus=false;apply(parseHash(),{focus:f})});
   const r0=parseHash();
